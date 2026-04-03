@@ -1,0 +1,69 @@
+/* Простое оформление: системный шрифт, сплошные цвета */
+
+:root {
+  --app-accent: #0d6efd;
+  --app-accent-hover: #0b5ed7;
+  --app-nav-bg: #212529;
+}
+
+html {
+  font-size: 16px;
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: #f8f9fa;
+  color: #212529;
+}
+
+.app-navbar {
+  background-color: var(--app-nav-bg) !important;
+}
+
+.app-wrap {
+  flex: 1;
+}
+
+.app-main-panel {
+  min-height: 200px;
+}
+
+.app-footer {
+  margin-top: auto;
+  background-color: #fff;
+}
+
+.app-main-panel > h1:first-of-type {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.app-main-panel a:not(.btn):not(.nav-link) {
+  color: var(--app-accent);
+}
+
+.app-main-panel a:not(.btn):not(.nav-link):hover {
+  color: var(--app-accent-hover);
+}
+
+/* Таблицы: лёгкий заголовок без градиентов */
+.table thead th {
+  background-color: #e9ecef;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.btn:focus,
+.btn:active:focus,
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}

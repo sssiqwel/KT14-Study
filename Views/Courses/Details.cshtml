@@ -1,0 +1,44 @@
+@model AcademicManagement.Models.Course
+@{
+    ViewData["Title"] = "Курс";
+}
+
+<div>
+    <h1>@Model.Title</h1>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">@Html.DisplayNameFor(m => m.Description)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(m => m.Description)</dd>
+        <dt class="col-sm-2">Преподаватель</dt>
+        <dd class="col-sm-10">
+            <a asp-controller="Teachers" asp-action="Details" asp-route-id="@Model.TeacherId">@Model.Teacher.FullName</a>
+        </dd>
+    </dl>
+    <h5>Записанные студенты</h5>
+    @if (Model.StudentCourses.Any())
+    {
+        <ul class="list-group mb-3">
+            @foreach (var sc in Model.StudentCourses.OrderBy(x => x.Student.FullName))
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+                    <div>
+                        @sc.Student.FullName
+                        @if (!string.IsNullOrEmpty(sc.Student.StudentNumber))
+                        {
+                            <span class="text-muted small ms-1">(@sc.Student.StudentNumber)</span>
+                        }
+                    </div>
+                    <a class="btn btn-sm btn-outline-secondary flex-shrink-0" asp-controller="Students" asp-action="Details" asp-route-id="@sc.StudentId">К студенту</a>
+                </li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p class="text-muted">На курс пока никто не записан. Добавьте студентов при редактировании курса.</p>
+    }
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id">Изменить</a> |
+    <a asp-action="Index">К списку</a>
+</div>

@@ -1,0 +1,24 @@
+@model AcademicManagement.Models.Student
+@{
+    ViewData["Title"] = "Удалить студента";
+}
+
+<h1>Удалить студента</h1>
+<p class="text-danger">Будут удалены все записи этого студента на курсы (связи в таблице записей).</p>
+<hr />
+<dl class="row">
+    <dt class="col-sm-2">@Html.DisplayNameFor(m => m.FullName)</dt>
+    <dd class="col-sm-10">@Html.DisplayFor(m => m.FullName)</dd>
+    <dt class="col-sm-2">@Html.DisplayNameFor(m => m.StudentNumber)</dt>
+    <dd class="col-sm-10">@Html.DisplayFor(m => m.StudentNumber)</dd>
+</dl>
+@if (Model.StudentCourses.Any())
+{
+    <p><strong>Записей на курсы:</strong> @Model.StudentCourses.Count</p>
+}
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <input type="submit" value="Удалить" class="btn btn-danger" />
+    <a class="btn btn-outline-secondary" asp-action="Index">Отмена</a>
+</form>

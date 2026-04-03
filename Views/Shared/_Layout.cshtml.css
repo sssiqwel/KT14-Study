@@ -1,0 +1,5 @@
+/* Доп. стили к макету: футер прижат снизу через flex на body (см. site.css) */
+
+a.navbar-brand {
+  white-space: normal;
+}

@@ -1,0 +1,32 @@
+@model IEnumerable<AcademicManagement.Models.Student>
+@{
+    ViewData["Title"] = "Студенты";
+}
+
+<h1>Студенты</h1>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">Добавить</a>
+</p>
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.FullName)</th>
+            <th>@Html.DisplayNameFor(m => m.StudentNumber)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@Html.DisplayFor(m => item.FullName)</td>
+            <td>@Html.DisplayFor(m => item.StudentNumber)</td>
+            <td class="text-nowrap">
+                <a asp-action="Details" asp-route-id="@item.Id">Подробнее</a> |
+                <a asp-action="Edit" asp-route-id="@item.Id">Изменить</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Удалить</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

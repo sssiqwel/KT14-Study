@@ -1,0 +1,26 @@
+@model AcademicManagement.Models.Teacher
+@{
+    ViewData["Title"] = "Удалить преподавателя";
+}
+
+<h1>Удалить преподавателя</h1>
+<p class="text-danger">При удалении каскадно удалятся все курсы этого преподавателя и записи студентов на эти курсы.</p>
+<hr />
+<dl class="row">
+    <dt class="col-sm-2">@Html.DisplayNameFor(m => m.FullName)</dt>
+    <dd class="col-sm-10">@Html.DisplayFor(m => m.FullName)</dd>
+    <dt class="col-sm-2">@Html.DisplayNameFor(m => m.Email)</dt>
+    <dd class="col-sm-10">@Html.DisplayFor(m => m.Email)</dd>
+    <dt class="col-sm-2">@Html.DisplayNameFor(m => m.Department)</dt>
+    <dd class="col-sm-10">@Html.DisplayFor(m => m.Department)</dd>
+</dl>
+@if (Model.Courses.Any())
+{
+    <p><strong>Связанных курсов:</strong> @Model.Courses.Count</p>
+}
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <input type="submit" value="Удалить" class="btn btn-danger" />
+    <a class="btn btn-outline-secondary" asp-action="Index">Отмена</a>
+</form>

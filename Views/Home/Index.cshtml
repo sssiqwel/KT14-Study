@@ -1,0 +1,42 @@
+@{
+    ViewData["Title"] = "Главная";
+}
+
+<h1 class="mb-3">Система управления учебным процессом</h1>
+<p class="text-muted mb-4">Преподаватели, курсы и студенты.</p>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card h-100 border d-flex flex-column">
+            <div class="card-body d-flex flex-column flex-grow-1">
+                <h5 class="card-title">Преподаватели</h5>
+                <p class="card-text text-muted small mb-0">Создание и редактирование, назначение на курсы.</p>
+                <div class="mt-auto pt-3 text-end">
+                    <a class="btn btn-primary px-4" asp-controller="Teachers" asp-action="Index">Открыть</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border d-flex flex-column">
+            <div class="card-body d-flex flex-column flex-grow-1">
+                <h5 class="card-title">Студенты</h5>
+                <p class="card-text text-muted small mb-0">Учёт студентов и записи на курсы.</p>
+                <div class="mt-auto pt-3 text-end">
+                    <a class="btn btn-primary px-4" asp-controller="Students" asp-action="Index">Открыть</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border d-flex flex-column">
+            <div class="card-body d-flex flex-column flex-grow-1">
+                <h5 class="card-title">Курсы</h5>
+                <p class="card-text text-muted small mb-0">Преподаватель и список записанных студентов.</p>
+                <div class="mt-auto pt-3 text-end">
+                    <a class="btn btn-primary px-4" asp-controller="Courses" asp-action="Index">Открыть</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,54 @@
+@model AcademicManagement.ViewModels.CourseFormViewModel
+@{
+    ViewData["Title"] = "Изменить курс";
+}
+
+<h1>Изменить курс</h1>
+<p class="text-muted">Назначение преподавателя и запись студентов.</p>
+<hr />
+<div class="row">
+    <div class="col-lg-8">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="TeacherId" class="form-label"></label>
+                <select asp-for="TeacherId" asp-items="Model.TeacherList" class="form-select">
+                    <option value="">— выберите преподавателя —</option>
+                </select>
+                <span asp-validation-for="TeacherId" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Студенты на курсе</label>
+                <div class="border rounded p-3 bg-light" style="max-height: 280px; overflow-y: auto;">
+                    @foreach (var item in Model.StudentsForEnrollment)
+                    {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="SelectedStudentIds" value="@item.Id" id="stu_@item.Id"
+                                   @(item.IsSelected ? "checked" : null) />
+                            <label class="form-check-label" for="stu_@item.Id">@item.DisplayName</label>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="mb-3">
+                <input type="submit" value="Сохранить" class="btn btn-primary" />
+                <a class="btn btn-outline-secondary" asp-action="Index">Отмена</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
